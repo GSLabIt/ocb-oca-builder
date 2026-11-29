@@ -19,3 +19,7 @@ PyPDF2>=1.26.0,<2.0.0
 
 # Odoo 14 imports the legacy URL helpers removed in Werkzeug 2.1.
 Werkzeug>=1.0.1,<2.0.0
+
+# OCA reporting-engine/report_async imports `mock` at module level (not only in
+# tests) and does not declare it, so the module fails to load without it.
+mock
