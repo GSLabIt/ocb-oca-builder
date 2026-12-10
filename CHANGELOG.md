@@ -3,6 +3,8 @@
 
 ### Feat
 
+- **click-odoo-contrib** — incluso nell'immagine, così l'aggiornamento dei moduli
+  del control-plane non dipende da PyPI a runtime.
 - **wkhtmltopdf** — l'immagine include ora `wkhtmltox 0.12.6.1-3` (build Qt
   patchata, richiesta da Odoo per header/footer nei report PDF); il `.deb`
   ufficiale è scelto per codename base e architettura.

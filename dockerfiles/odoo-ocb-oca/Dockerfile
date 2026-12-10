@@ -101,6 +101,9 @@ COPY --from=wheels /wheels /wheels
 COPY --from=wheels /tmp/aggregated.txt /tmp/aggregated.txt
 RUN uv pip install --system --find-links /wheels -r /tmp/aggregated.txt \
  && rm -rf /wheels /tmp/aggregated.txt
+# Needed by the SaaS control-plane to update modules: baked so that an update
+# never depends on PyPI being reachable at run time.
+RUN uv pip install --system click-odoo-contrib
 
 # OCB — pre-cloned in CI (git clone --depth 1 OCA/OCB).
 # Install as pure-Python package; all C-extension deps are already installed above.
